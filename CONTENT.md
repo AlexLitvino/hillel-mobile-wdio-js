@@ -96,3 +96,18 @@ https://github.com/Hillel-QA-Auto-Group8/wdio-appium-mobile-course-apps
 
 UiSelector
 https://developer.android.com/reference/androidx/test/uiautomator/UiSelector
+
+
+# 16 Екшени з елементами (Android)
+click()
+getText()
+setValue()
+
+To work with checkboxes and radiobuttons use click().
+
+Waits:
+- waitForDisplayed()
+- waitForClickable()
+- waitForEnabled()
+- waitForExist()
+- waitForStable()
