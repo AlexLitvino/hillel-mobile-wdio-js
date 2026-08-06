@@ -54,10 +54,11 @@ export const config = {
         // capabilities for local Appium web tests on an Android Emulator
         platformName: 'Android',
         //browserName: 'Chrome',
-        'appium:deviceName': 'Pixel 8',
+        'appium:deviceName': 'Pixel 4',
         'appium:platformVersion': '14.0',
         'appium:automationName': 'UiAutomator2',
-        'appium:app': './app/apk-prod.apk'
+        //'appium:app': './app/apk-prod.apk'
+        'appium:app': './app/ApiDemos-debug.apk'
     }],
 
     //
