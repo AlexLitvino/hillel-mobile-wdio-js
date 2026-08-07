@@ -111,3 +111,93 @@ Waits:
 - waitForEnabled()
 - waitForExist()
 - waitForStable()
+
+
+# 17 Native Actions (Android)
+Commands that not supported by WebDriverIO, could be run via command:
+```
+driver.execute('mobile: <command>', { options });
+```
+
+Commands could also be visible in Appium Inspector, Commands tab.
+
+After finishing test, it stays on the same page before running new test.
+So need activate app before test, and terminate after test.
+
+But when running tests between different files, app will restart.
+
+Need before and after each:
+```
+        beforeEach(async () => {
+            // activate the app
+            driver.execute('mobile: activateApp', {appId: 'io.appium.android.apis'});
+            //driver.activateApp('io.appium.android.apis');
+        })
+
+        afterEach(async () => {
+            // terminate the app
+            driver.execute('mobile: terminateApp', {appId: 'io.appium.android.apis'});
+            // driver.terminateApp('io.appium.android.apis');
+        })
+```
+
+Run getCurrentPackage from Commands in Appium Inspector to get package name (appId).
+Got "io.appium.android.apis"
+
+To start application from specific screen, use startActivity(appId, activity).
+Activity you could get from Appium Inspector command - GetCurrentActivity.
+```
+driver.startActivity('io.appium.android.apis', '.app.AlarmController');
+```
+
+Scrolling by coordinates:
+```
+        await driver.performActions([
+            {
+                type: 'pointer',
+                id: 'finger1',
+                parameters: { pointerType: 'touch' },
+                actions: [
+                    { type: 'pointerMove', duration: 0, x: 500, y: 1200 },
+                    { type: 'pointerDown', button: 0 },
+                    { type: 'pause', duration: 500 },
+                    { type: 'pointerMove', duration: 1000, x: 500, y: 200 },
+                    { type: 'pointerUp', button: 0 }
+                ]
+            }
+        ]);
+```
+
+Scrolling to element (with text 'Picker'):
+```
+        const element = await $(`android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Picker"));`);
+        await element.click();
+```
+
+Accepting or dismissing alert (or click could be used). Accept - for primary button.
+```
+await driver.acceptAlert();
+await driver.dismissAlert();
+```
+
+Hiding keyboard:
+```
+await driver.hideKeyboard();
+```
+
+Dragging and dropping elements:
+```
+const source = await $('source-selector');
+const target = await $('target-selector');
+await source.dragAndDrop(target);
+```
+
+
+Execute Mobile Command
+https://appium.github.io/appium.io/docs/en/commands/mobile-command/
+
+Execute Mobile Command
+https://appium.readthedocs.io/en/latest/en/commands/mobile-command/
+
+Perform Actions (for example for scrolls by coordinates)
+https://github.com/jlipps/simple-wd-spec#perform-actions
