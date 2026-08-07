@@ -5,13 +5,13 @@ describe("Native actions", () => {
         beforeEach(async () => {
             // activate the app
             //driver.execute('mobile: activateApp', {appId: 'io.appium.android.apis'});
-            driver.activateApp('io.appium.android.apis');
+            await driver.activateApp('io.appium.android.apis');
         })
 
         afterEach(async () => {
             // terminate the app
             //driver.execute('mobile: terminateApp', {appId: 'io.appium.android.apis'});
-            driver.terminateApp('io.appium.android.apis');
+            await driver.terminateApp('io.appium.android.apis');
         })
 
         it("Test 1", async () => {

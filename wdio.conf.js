@@ -57,8 +57,8 @@ export const config = {
         'appium:deviceName': 'Pixel 4',
         'appium:platformVersion': '14.0',
         'appium:automationName': 'UiAutomator2',
-        //'appium:app': './app/apk-prod.apk'
-        'appium:app': './app/ApiDemos-debug.apk'
+        'appium:app': './app/apk-prod.apk'
+        //'appium:app': './app/ApiDemos-debug.apk'
     }],
 
     //

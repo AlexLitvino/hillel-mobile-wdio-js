@@ -192,7 +192,6 @@ const target = await $('target-selector');
 await source.dragAndDrop(target);
 ```
 
-
 Execute Mobile Command
 https://appium.github.io/appium.io/docs/en/commands/mobile-command/
 
@@ -201,3 +200,11 @@ https://appium.readthedocs.io/en/latest/en/commands/mobile-command/
 
 Perform Actions (for example for scrolls by coordinates)
 https://github.com/jlipps/simple-wd-spec#perform-actions
+
+
+# 18 Практика (Android)
+Run tests
+```
+npx wdio run ./wdio.conf.js --spec ./test/specs/signIn.e2e.js
+npx wdio run ./wdio.conf.js --spec ./test/specs/garage.e2e.js
+```
