@@ -217,3 +217,19 @@ npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/signIn.e2e.js
 npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/garage.e2e.js
 npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/registration.e2e.js
 ```
+
+
+# 20 Детальний огляд Appium + Capabilities (iOS)
+During WDIO installation choose iOS.
+
+Capabilities for iOS
+```
+capabilities: [{
+    platformName: 'iOS',
+    deviceName: 'iPhone 16',
+    automationName: 'XCUITest',  // Використовується для автоматизації Android
+    app: '/path/to/app.apk',  // Шлях до вашого APK-файлу
+}],
+```
+
+Simulator is started via application Simulator or command `open -a Simulator.app`
