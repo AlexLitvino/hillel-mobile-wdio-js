@@ -208,3 +208,12 @@ Run tests
 npx wdio run ./wdio.conf.js --spec ./test/specs/signIn.e2e.js
 npx wdio run ./wdio.conf.js --spec ./test/specs/garage.e2e.js
 ```
+
+
+# 19 Реалізація POM (Android)
+Run tests
+```
+npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/signIn.e2e.js
+npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/garage.e2e.js
+npx wdio run ./wdio.conf.js --spec ./test/specs/pom-tests/registration.e2e.js
+```
