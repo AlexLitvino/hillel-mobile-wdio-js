@@ -99,9 +99,9 @@ https://developer.android.com/reference/androidx/test/uiautomator/UiSelector
 
 
 # 16 Екшени з елементами (Android)
-click()
-getText()
-setValue()
+- click()
+- getText()
+- setValue()
 
 To work with checkboxes and radiobuttons use click().
 
@@ -253,3 +253,24 @@ https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Constru
 
 Class Chain
 https://github.com/facebookarchive/WebDriverAgent/wiki/Class-Chain-Queries-Construction-Rules
+
+
+# 22 Екшни із елементами (iOS)
+- click()
+- setValue()
+- getValue() / getText() 
+
+## Picker Wheel
+XCUIElementTypePickerWheel use setValue().  
+To check value use getValue / getText.  
+You could use addValue() method - it rotates wheel on specified number of steps.  
+
+## Sliders
+XCUIElementTypeSlider  
+Sliders works the same way as wheels via setValue / getValue / getText
+
+If value was set via setValue(0.25), toHaveText(25%) could fail as will return 26%. It is peculiarity for iOS.
+### How to handle this
+- verify with tolerance
+- set in the loop (set until specified value is set)
+- acting via native actions (tapping and dropping)
