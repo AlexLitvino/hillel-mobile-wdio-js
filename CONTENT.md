@@ -312,3 +312,7 @@ while(await $('<SLIDER>').getText() !== '50%' && count <= 10){
     count++;
 }
 ```
+
+
+# 24 Практика (iOS)
+`driver.hideKeyboard` not always stable on iOS, so you could click Return button on keyboard.
