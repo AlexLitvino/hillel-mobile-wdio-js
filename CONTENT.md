@@ -274,3 +274,41 @@ If value was set via setValue(0.25), toHaveText(25%) could fail as will return 2
 - verify with tolerance
 - set in the loop (set until specified value is set)
 - acting via native actions (tapping and dropping)
+
+
+# 23 Native Actions (iOS)
+bundleId App for activateApp and terminateApp can't be taken via Appium Inspector for iOS.
+You should go to directory with app and run command:
+`osascript -e 'id of app "./UIKitCatalog.app"'`
+
+To work with sliders:
+- Set slider to 0
+- perform actions with sliding
+```
+const sliderX = 18;
+const sliderY = 166;
+const sliderWidth = 392;
+const sliderHeight = 31;
+
+const targetPercentage = 90; // бажаний рівень
+const targetX = sliderX + (sliderWidth * (targetPercentage / 100));
+const targetY = sliderY + (sliderHeight / 2);
+
+await driver.action('pointer')
+    .move({ duration: 0, x: sliderX + 20, y: sliderY + sliderHeight / 2 })
+    .down({ button: 0 })
+    .pause(500)
+    .move({ duration: 1000, x: targetX, y: targetY })
+    .up({ button: 0 })
+    .perform();
+```
+
+Setting slider in the loop:
+```
+let count = 0;
+while(await $('<SLIDER>').getText() !== '50%' && count <= 10){
+    console.log('DEBUG: ' + await $('<SLIDER>').getText)
+    await $('<SLIDER>').setValue(0.5);
+    count++;
+}
+```
