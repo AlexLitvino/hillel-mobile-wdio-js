@@ -316,3 +316,15 @@ while(await $('<SLIDER>').getText() !== '50%' && count <= 10){
 
 # 24 Практика (iOS)
 `driver.hideKeyboard` not always stable on iOS, so you could click Return button on keyboard.
+It could be implemented in POM method clickLoginButton
+```
+async clickLoginButton(){
+    if($('<RETURN_BUTTON>').isDisplayed()){
+        $('<RETURN_BUTTON>').click()
+    }
+    $('<LOGIN_BUTTON>').click();
+}
+```
+
+
+# 25 POM для мобайлу (iOS)
