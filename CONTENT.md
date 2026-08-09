@@ -233,3 +233,23 @@ capabilities: [{
 ```
 
 Simulator is started via application Simulator or command `open -a Simulator.app`
+
+
+# 21 Пошук Елементів (iOS)
+Application for practice - UIKitCatalog
+https://github.com/appium/ios-uicatalog
+
+Locators:
+- ID (name attribute) ($('id=<NAME>'))
+- XPath ($('<XPath>'))
+- Name (same as ID)
+- Class Name (type attribute) ($('TYPE'))
+- Accessibility ID ($('~<ACCESSIBILITY_ID>'))
+- Predicate String ($('-ios predicate string:<PREDICATE_STRING>))
+- Class Chain ($('-ios class chain:<CLASS_CHAIN>'))
+
+Predicate String
+https://github.com/facebookarchive/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules
+
+Class Chain
+https://github.com/facebookarchive/WebDriverAgent/wiki/Class-Chain-Queries-Construction-Rules
