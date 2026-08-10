@@ -343,3 +343,29 @@ adb devices
 In capabilities change deviceName and platformVersion.
 
 Elements should be on screen view to be verifiable. If element is not visible, need to scroll to that element.
+
+
+# 28 Підключення та взаємодія з реальним iPhone
+Turn on Developer mode on device.
+Turn on Developer mode for account ID.
+
+Turn on on device:  
+Settings -> Developer -> Enable UI Automation
+
+Manually install WebDriverAgent on device.
+Double click on node_modules/appium/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj
+Sign it.
+Start it (to install to device).
+
+To connect device, find its UDID ("appium:udid").
+
+To install application, need ask developers to add UDID for profile.
+
+For simulators use .app
+For real devices use .ipa
+
+Device Preparation
+https://appium.github.io/appium-xcuitest-driver/latest/getting-started/device-setup/
+
+Real Device Configuration
+https://appium.github.io/appium-xcuitest-driver/6.2/preparation/real-device-config/
