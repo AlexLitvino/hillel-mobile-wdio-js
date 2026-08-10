@@ -331,3 +331,15 @@ async clickLoginButton(){
 
 
 # 26 Оптимізація коду та хелпери (Android)
+
+
+# 27 Підключення та взаємодія з реальним Android
+On the phone Settings -> System -> Developer Options -> USB Debugging
+
+Run command to get device name
+```
+adb devices
+```
+In capabilities change deviceName and platformVersion.
+
+Elements should be on screen view to be verifiable. If element is not visible, need to scroll to that element.
