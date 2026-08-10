@@ -1,23 +1,21 @@
 import GarageScreen from "../../page-objects/screens/GarageScreen";
 import HomeScreen from "../../page-objects/screens/HomeScreen";
 import SignUpForm from "../../page-objects/forms/SignUpForm";
+import { activateApp, closeApp } from "../../helpers/appStatesHelper";
 
 describe("Registration tests", () => {
 
     beforeEach(async () => {
         //activate the app
-        await driver.activateApp('com.hillelAuto');
+        await activateApp('com.hillelAuto');
         await HomeScreen.openSignUpForm();
     })
 
     afterEach(async () => {
        // log out after successful test
-        if (await GarageScreen.screenTitle.isDisplayed()) {
-            await GarageScreen.menuDropDown.click();
-            await clickMenuItemByIndex(5);
-        }
+        GarageScreen.logOutIfLoggedIn();
          //terminate the app
-        await driver.terminateApp('com.hillelAuto');
+        await closeApp('com.hillelAuto');
     })
 
     it("Empty name", async () => {

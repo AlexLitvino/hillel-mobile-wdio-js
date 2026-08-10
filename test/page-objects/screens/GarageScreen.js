@@ -1,3 +1,6 @@
+import { selectMenuItemByIndex } from "../../helpers/actions";
+import { selectBrandDropdownMenuLocation, selectModelDropdownMenuLocation, myProfileMenuLocation } from "../../test-data/coordinates";
+
 class GarageScreen{
 
     get screenTitle(){
@@ -49,41 +52,23 @@ class GarageScreen{
     }
 
     async selectBrandByIndex(index) {
-        const { width: screenWidth, height: screenHeight } = await driver.getWindowRect();
-
-        const menuTopY = Math.floor(screenHeight * (790 / screenHeight));
-        const menuBottomY = Math.floor(screenHeight * (1325 / screenHeight));
-        const menuLeftX = Math.floor(screenWidth * (105 / screenWidth));
-        const menuRightX = Math.floor(screenWidth * (970 / screenWidth));
-
-        const menuItemHeight = Math.floor((menuBottomY - menuTopY) / 5);
-        const clickX = menuLeftX + Math.floor((menuRightX - menuLeftX) / 2);
-        const clickY = menuTopY + index * menuItemHeight + Math.floor(menuItemHeight / 2);
-
-        await driver.action('pointer').move(clickX, clickY)
-            .down()
-            .pause(100)
-            .up()
-            .perform();
+        await selectMenuItemByIndex(index, 5, selectBrandDropdownMenuLocation);
     };
     
     async selectModelByIndex(index) {
-        const { width: screenWidth, height: screenHeight } = await driver.getWindowRect();
+        await selectMenuItemByIndex(index, 5, selectModelDropdownMenuLocation);
+    };
 
-        const menuTopY = Math.floor(screenHeight * (1050 / screenHeight));
-        const menuBottomY = Math.floor(screenHeight * (1575 / screenHeight));
-        const menuLeftX = Math.floor(screenWidth * (105 / screenWidth));
-        const menuRightX = Math.floor(screenWidth * (970 / screenWidth));
+   async clickMenuItemByIndex(index) {
+        await selectMenuItemByIndex(index, 6, myProfileMenuLocation);
+    };
 
-        const menuItemHeight = Math.floor((menuBottomY - menuTopY) / 5);
-        const clickX = menuLeftX + Math.floor((menuRightX - menuLeftX) / 2);
-        const clickY = menuTopY + index * menuItemHeight + Math.floor(menuItemHeight / 2);
-        await driver.action('pointer').move(clickX, clickY)
-            .down()
-            .pause(100)
-            .up()
-            .perform();
-    };    
+    async logOutIfLoggedIn(){
+        if (await this.screenTitle.isDisplayed()) {
+            await this.menuDropDown.click();
+            await this.clickMenuItemByIndex(5);
+        }        
+    }
 }
 
 export default new GarageScreen();

@@ -1,25 +1,27 @@
 import HomeScreen from "../../page-objects/screens/HomeScreen";
 import SignInForm from "../../page-objects/forms/SignInForm";
 import GarageScreen from "../../page-objects/screens/GarageScreen";
+import { users } from "../../test-data/credentials";
+import { activateApp, closeApp } from "../../helpers/appStatesHelper";
 
 describe("Garage tests", () => {
 
     before(async () => {
         await HomeScreen.openSignInForm();
-        await SignInForm.setEmail('aleksey.litvinov+user3@testqa.com');
-        await SignInForm.setPassword('Password123');
+        await SignInForm.setEmail(users.mainUser.email);
+        await SignInForm.setPassword(users.mainUser.password);
         await SignInForm.clickLoginButton();
         await expect(GarageScreen.screenTitle).toBeDisplayed();   
     })
 
     beforeEach(async () => {
         //activate the app
-        await driver.activateApp('com.hillelAuto');
+        await activateApp('com.hillelAuto');
     })
 
     afterEach(async () => {
         //terminate the app
-        await driver.terminateApp('com.hillelAuto');
+        await closeApp('com.hillelAuto');
     })
 
     it("Add car - BMW 5", async () => {

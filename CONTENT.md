@@ -328,3 +328,6 @@ async clickLoginButton(){
 
 
 # 25 POM для мобайлу (iOS)
+
+
+# 26 Оптимізація коду та хелпери (Android)
