@@ -369,3 +369,24 @@ https://appium.github.io/appium-xcuitest-driver/latest/getting-started/device-se
 
 Real Device Configuration
 https://appium.github.io/appium-xcuitest-driver/6.2/preparation/real-device-config/
+
+
+# 29 Інтеграція з Browserstack
+Register on Browserstack (it's payable, but has free trial).
+Select automation (App automate).
+Update config (new service will be sued, browserstack instead of appium).
+Add credentials and desired capabilities.
+Upload application, and change path to generated.
+Fix orientation issue in scripts.
+For driver.action need set perform({skipRelease: true}) for BrowserStack.
+
+Appium Inspector could work with BrowserStack/
+
+Welcome to Automate
+https://www.browserstack.com/docs/automate/selenium/getting-started
+
+Browserstack Service
+https://webdriver.io/docs/browserstack-service/
+
+Debug app orientation issues
+https://www.browserstack.com/docs/app-automate/appium/troubleshooting/app-orientation-issues
