@@ -390,3 +390,55 @@ https://webdriver.io/docs/browserstack-service/
 
 Debug app orientation issues
 https://www.browserstack.com/docs/app-automate/appium/troubleshooting/app-orientation-issues
+
+
+# 30 CI/CD - Запуск тестів у GitHub Actions
+Install dotenv
+```
+npm i dotenv
+```
+
+Create .env file:
+```
+BROWSERSTACK_USERNAME=my_user_name
+BROWSERSTACK_ACCESS_KEY=my_access_key
+```
+
+To wdio.conf.js add:
+```
+import "dotenv/config";
+```
+
+Create .github/workflows/appium-wdio-workflow.yaml
+```
+name: Run WDIO + Appium Tests on BrowserStack
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  wdio-tests:
+    runs-on: ubuntu-latest
+
+    env:
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: 20
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Run WDIO Tests
+      run: npm run test:browserstack
+```
