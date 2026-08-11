@@ -442,3 +442,13 @@ jobs:
     - name: Run WDIO Tests
       run: npm run test:browserstack
 ```
+
+
+# 31 Репортери WDIO + репорти на CI/CD
+Reporters:
+- spec
+- dot
+- allure
+
+WebDriver.io reporters
+https://webdriver.io/docs/allure-reporter
